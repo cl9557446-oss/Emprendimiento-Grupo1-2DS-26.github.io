@@ -1,20 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navMenu = document.querySelector('.nav-menu');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
 
-    menuToggle.addEventListener('click', () => {
-        // Alterna la clase activa en el menú lateral
-        const isActive = navMenu.classList.toggle('is-active');
-        
-        // Modifica el estado del botón para lectores de pantalla (Accesibilidad)
-        menuToggle.setAttribute('aria-expanded', isActive);
-    });
+            menuToggle.addEventListener('click', () => {
+                const isActive = navMenu.classList.toggle('is-active');
+                menuToggle.setAttribute('aria-expanded', isActive);
+            });
 
-    // Opcional: Cerrar el menú si se hace clic fuera de él (en móvil)
-    document.addEventListener('click', (event) => {
-        if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-            navMenu.classList.remove('is-active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-});
+            // Cerrar menú si el usuario hace clic fuera de la zona de navegación
+            document.addEventListener('click', (e) => {
+                if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    navMenu.classList.remove('is-active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }); 

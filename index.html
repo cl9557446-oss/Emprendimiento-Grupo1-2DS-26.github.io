@@ -8,33 +8,43 @@
 </head>
 <body>
 
-    <header id="mi-encabezado" class="main-header">
-    <div class="header-container">
-        
-        <div class="branding">
-            <img src="ruta/al/logo.png" alt="Logo Curso HTML" class="header-logo">
-            <div class="header-text">
-                <h1>Curso de HTML</h1>
-                <p>Bienvenidos</p>
+   <header id="mi-encabezado" class="main-header">
+        <div class="header-container">
+            
+            <div class="branding">
+                <img src="img/icono.jpeg" alt="Logo de la marca" class="header-logo">
+                <div class="header-text">
+                    <h1>Curso de HTML</h1>
+                    <p>Bienvenidos</p>
+                </div>
             </div>
+
+            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="about.html">Acerca de</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                </ul>
+            </nav>
+            
         </div>
+    </header>
 
-        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-
-        <nav class="nav-menu" aria-label="Navegación principal">
-            <ul class="nav-list">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="about.html">Acerca de</a></li>
-                <li><a href="contact.html">Contacto</a></li>
-            </ul>
-        </nav>
-        
-    </div>
-</header>
+    <main class="main-content">
+        <section class="hero-section">
+            <h2>¡Tu web está lista para producción!</h2>
+            <p>Este espacio utiliza el fondo principal crema (#FFF6ED) y cajas con bordes basados en el fondo secundario (#FFD9D2). Los textos respetan la legibilidad utilizando el marrón oscuro (#5B3424) como color primario tipográfico.</p>
+            
+            <a href="#" class="btn-primary">Botón Verde Lima</a>
+            <a href="#" class="btn-accent">Botón Acento</a>
+        </section>
+    </main>
 
 </body>
 </html>
