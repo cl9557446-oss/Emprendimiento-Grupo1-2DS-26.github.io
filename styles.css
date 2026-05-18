@@ -2,53 +2,79 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Nunito:wght@400;700&display=swap');
 
 :root {
-    /* Mantenemos tu paleta base pero ajustamos matices para el efecto roca */
     --color-fondo-principal: #FFF6ED;
-    --color-fondo-secundario: #E2C2B9; /* Ajustado ligeramente a tono arcilla/cantera */
+    --color-fondo-secundario: #E2C2B9; 
     --color-primario: #FFA552;
     --color-secundario: #A7E66E;
     --color-acento: #FFE27A;
-    --color-texto-oscuro: #4A281B; /* Marrón más profundo para simular grabado */
+    --color-texto-oscuro: #4A281B; 
     --color-piedra-sombra: rgba(74, 40, 27, 0.45);
     --color-piedra-luz: rgba(255, 246, 237, 0.6);
+}
+
+/* ==========================================
+   ESTILOS GENERALES
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--color-fondo-principal);
+    color: var(--color-texto-oscuro);
+    line-height: 1.6;
 }
 
 /* ==========================================
    HEADER: EFECTO BLOQUE DE PIEDRA TALLADA
    ========================================== */
 .main-header {
-    /* 1. Simulamos textura mineral mediante ruido visual sutil con gradientes lineales cruzados */
     background-color: var(--color-fondo-secundario);
     background-image: 
         linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
         linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
     background-size: 4px 4px, 4px 4px, 20px 20px;
-    
-    /* 2. El borde inferior simula el relieve/grosor de una losa tallada */
     border-bottom: 6px solid #C5A096;
-    
-    /* 3. Sombras cruzadas para dar volumen 3D de roca saliente */
     box-shadow: 
         inset 0 2px 3px var(--color-piedra-luz),
         0 4px 10px rgba(0, 0, 0, 0.15);
-    
     padding: 15px 20px;
     position: relative;
     z-index: 1000;
 }
 
-/* Tipografía del encabezado estilo inscripción */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    display: none; /* Se oculta en móvil por diseño previo */
+    height: 50px;
+    width: auto;
+    margin-right: 15px;
+    border-radius: 6px;
+    border: 2px solid var(--color-texto-oscuro);
+}
+
 .header-text h1 {
-    font-family: 'Cinzel', serif; /* Fuente romana tallada */
+    font-family: 'Cinzel', serif; 
     font-size: 1.6rem;
     color: var(--color-texto-oscuro);
     letter-spacing: 2px;
-    
-    /* EFECTO GRABADO EN BAJORRELIEVE: Sombra clara abajo y oscura arriba */
-    text-shadow: 
-        -1px -1px 1px var(--color-piedra-sombra), 
-         1px  1px 1px var(--color-piedra-luz);
+    text-shadow: -1px -1px 1px var(--color-piedra-sombra), 1px  1px 1px var(--color-piedra-luz);
 }
 
 .header-text p {
@@ -63,16 +89,25 @@
    BOTÓN HAMBURGUESA (MÓVIL) ESTILO ARTEFACTO
    ========================================== */
 .menu-toggle {
-    background: #D4AF37; /* Tono oro viejo / bronce antiguo */
+    background: #D4AF37; 
     border: 2px solid var(--color-texto-oscuro);
-    box-shadow: 
-        inset 0 2px 4px rgba(255,255,255,0.4),
-        0 2px 4px rgba(0,0,0,0.2);
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 2px 4px rgba(0,0,0,0.2);
     border-radius: 4px;
+    padding: 5px 8px;
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 22px;
+    height: 3px;
+    background-color: var(--color-texto-oscuro);
+    margin: 4px auto;
+    transition: all 0.3s ease;
 }
 
 /* ==========================================
-   MENÚ DE NAVEGACIÓN (RESPONSIVO E INSCRITO)
+   MENÚ DE NAVEGACIÓN (RESPONSIVO)
    ========================================== */
 .nav-list li a {
     font-family: 'Cinzel', serif;
@@ -83,22 +118,38 @@
     transition: all 0.25s ease;
 }
 
-/* --- VISTA MOBILE / TABLET (Menú Lateral Izquierdo) --- */
+/* --- VISTA MOBILE / TABLET --- */
 @media (max-width: 767px) {
     .nav-menu {
-        /* Simulamos una estela o monolito de piedra oscura vertical */
+        position: fixed;
+        top: 0;
+        left: -100%; 
+        width: 260px;
+        height: 100vh;
         background-color: #3D2217; 
         background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 4px);
         box-shadow: 8px 0 20px rgba(0,0,0,0.4);
+        padding-top: 100px;
+        transition: left 0.3s ease;
+    }
+
+    .nav-menu.is-active {
+        left: 0;
+    }
+
+    .nav-list {
+        display: flex;
+        flex-direction: column;
     }
 
     .nav-list li a {
+        display: block;
+        padding: 15px 20px;
         color: var(--color-fondo-principal);
         border-bottom: 2px dashed rgba(255,246,237,0.1);
         text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
     }
 
-    /* Hover en móvil: Simula que la piedra se ilumina internamente */
     .nav-list li a:hover {
         background-color: rgba(255, 226, 122, 0.15);
         color: var(--color-acento);
@@ -106,10 +157,29 @@
     }
 }
 
-/* --- VISTA DESKTOP / COMPUTADORA (Menú Superior Horizontal) --- */
+/* --- VISTA DESKTOP / COMPUTADORA --- */
 @media (min-width: 768px) {
+    .header-logo {
+        display: block; /* El logo aparece en pantallas grandes */
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-menu {
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        box-shadow: none;
+    }
+
     .nav-list {
+        display: flex;
+        flex-direction: row;
         gap: 15px;
+        list-style: none;
     }
 
     .nav-list li a {
@@ -117,24 +187,57 @@
         padding: 8px 18px;
         position: relative;
         border-radius: 4px;
-        
-        /* Grabado inicial sutil */
         text-shadow: -1px -1px 0px rgba(0,0,0,0.2), 1px 1px 0px rgba(255,255,255,0.5);
     }
 
-    /* EFECTO HOVER DESKTOP: Simulación de "Tallado Profundo" dinámico */
     .nav-list li a:hover {
-        background-color: #C5A096; /* Color de piedra más profunda */
-        
-        /* Inversión de sombras: da el efecto óptico de que la letra se hundió en la piedra */
-        text-shadow: 
-            1px 1px 1px var(--color-piedra-sombra), 
-           -1px -1px 1px var(--color-piedra-luz);
-           
-        box-shadow: 
-            inset 2px 2px 5px rgba(0,0,0,0.25),
-            1px 1px 1px rgba(255,255,255,0.4);
-            
+        background-color: #C5A096; 
+        text-shadow: 1px 1px 1px var(--color-piedra-sombra), -1px -1px 1px var(--color-piedra-luz);
+        box-shadow: inset 2px 2px 5px rgba(0,0,0,0.25), 1px 1px 1px rgba(255,255,255,0.4);
         color: var(--color-texto-oscuro);
     }
+}
+
+/* ==========================================
+   ESTILOS ADICIONALES (CONTENIDO)
+   ========================================== */
+.main-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.hero-section {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    border: 2px solid var(--color-fondo-secundario);
+}
+
+.hero-section h2 {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+}
+
+.btn-primary, .btn-accent {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-top: 15px;
+    margin-right: 10px;
+    font-family: 'Cinzel', serif;
+}
+
+.btn-primary {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-oscuro);
+    border-bottom: 3px solid #7cb342;
+}
+
+.btn-accent {
+    background-color: var(--color-acento);
+    color: var(--color-texto-oscuro);
+    border-bottom: 3px solid #fbc02d;
 }
