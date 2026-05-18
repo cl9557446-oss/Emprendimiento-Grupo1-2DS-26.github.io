@@ -3,10 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=<<device-width>>, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Helloe world</h1>
-    
+
+    <header id="mi-encabezado" class="main-header">
+    <div class="header-container">
+        
+        <div class="branding">
+            <img src="ruta/al/logo.png" alt="Logo Curso HTML" class="header-logo">
+            <div class="header-text">
+                <h1>Curso de HTML</h1>
+                <p>Bienvenidos</p>
+            </div>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav class="nav-menu" aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Acerca de</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+
 </body>
 </html>

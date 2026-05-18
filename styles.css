@@ -1,0 +1,140 @@
+/* ==========================================
+   1. ESTILOS BASE Y MÓVIL (Por defecto)
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.main-header {
+    background-color: #1a252f;
+    color: #ffffff;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Ocultar el logo por defecto en celulares */
+.header-logo {
+    display: none; 
+    height: 40px;
+    width: auto;
+    margin-right: 15px;
+}
+
+.header-text h1 {
+    font-size: 1.2rem;
+}
+.header-text p {
+    font-size: 0.8rem;
+    color: #bdc3c7;
+}
+
+/* Botón Hamburguesa */
+.menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: block; /* Visible en móvil */
+    padding: 5px;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+}
+
+/* MENÚ LATERAL IZQUIERDO (Móvil) */
+.nav-menu {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Totalmente oculto a la izquierda */
+    width: 250px;
+    height: 100vh;
+    background-color: #2c3e50;
+    padding-top: 80px; /* Espacio para que no choque con el header */
+    transition: left 0.3s ease-in-out;
+}
+
+/* Clase que inyectará JS para abrir el menú */
+.nav-menu.is-active {
+    left: 0; /* Se despliega desde la izquierda */
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-list li a {
+    display: block;
+    padding: 15px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid #34495e;
+}
+
+.nav-list li a:hover {
+    background-color: #34495e;
+}
+
+
+/* ==========================================
+   2. ADAPTACIÓN A TABLET Y COMPUTADORA (>= 768px)
+   ========================================== */
+@media (min-width: 768px) {
+    /* Mostrar imagen del logo */
+    .header-logo {
+        display: block;
+    }
+
+    .branding {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Ocultar botón hamburguesa */
+    .menu-toggle {
+        display: none;
+    }
+
+    /* Resetear el menú lateral a menú superior horizontal */
+    .nav-menu {
+        position: static; /* Pierde el fixed */
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        padding-top: 0;
+    }
+
+    .nav-list {
+        flex-direction: row; /* Elementos uno al lado del otro */
+    }
+
+    .nav-list li a {
+        padding: 10px 15px;
+        border-bottom: none;
+    }
+
+    .nav-list li a:hover {
+        background-color: transparent;
+        color: #1abc9c; /* Cambio de color sutil */
+    }
+}
